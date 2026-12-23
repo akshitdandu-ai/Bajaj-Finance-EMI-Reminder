@@ -27,6 +27,8 @@ flowchart LR
 
 Agent ID: `a1f62403-a404-4548-a2c9-a8f49edef79d`
 
+Web call page: https://asha-emi-voice-demo.vercel.app ([source](call-page/index.html); it uses a Bolna widget key limited to that address, 30 calls a day)
+
 1. Copy `.env.example` to `.env` and fill in `BOLNA_API_KEY`. Add a line `MESA_API_KEY=` with the class key. `.env` is git-ignored.
 2. Create the agent, or update it if it already exists:
 

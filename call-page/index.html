@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>EMI reminder voice agent - student demo</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#14233c;line-height:1.5}
+.note{background:#fff5d6;border:1px solid #e3c25a;border-radius:8px;padding:12px 16px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #d5dcea;padding:8px;text-align:left}
+bolna-widget{display:block;margin:24px 0}
+</style>
+</head>
+<body>
+<h1>Talk to Asha</h1>
+<p class="note"><strong>Student exam project.</strong> Not Bajaj Finance and not affiliated with it. All loan data is made up. Do not say any real personal or financial details.</p>
+<bolna-widget agent-id="a1f62403-a404-4548-a2c9-a8f49edef79d" public-key="__WIDGET_KEY__" variant="card"
+  heading="Start a web call" subheading="Allow the microphone, then speak in English or Hindi"
+  variables='{"timezone": "Asia/Kolkata"}'></bolna-widget>
+<h2>Made-up test borrowers</h2>
+<table>
+<tr><th>Loan ID</th><th>Date of birth</th><th>Case</th></tr>
+<tr><td>LN-300301</td><td>15 July 1990</td><td>Due</td></tr>
+<tr><td>LN-300302</td><td>27 February 1986</td><td>Already paid</td></tr>
+<tr><td>LN-300303</td><td>9 September 1982</td><td>Overdue</td></tr>
+</table>
+<p>There is no live transfer: where a person is needed, Asha says so and ends the call.</p>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
+</body>
+</html>
