@@ -2,126 +2,37 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Asha - EMI reminder voice agent (student demo)</title>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,600,700&display=swap">
+<title>EMI reminder voice agent - student demo</title>
 <style>
-:root{--bg:#E3E2DE;--blue:#1351AA;--ink:#141414;--body:#444343;--mute:#7A7A7A;--line:#C7C7C7}
-*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--bg);color:var(--ink);font:400 1.125rem/1.5 'General Sans',Aileron,system-ui,sans-serif}
-p{color:var(--body)}
-a{color:inherit;transition:color .3s linear,background-color .3s linear}
-.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
-.side{grid-column:1/4;border-right:1px solid var(--line);padding:48px 32px}
-.main{grid-column:4/13;padding:48px 40px}
-.label{font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
-.stick{position:sticky;top:128px}
-section{border-bottom:1px solid var(--line)}
-nav{position:sticky;top:0;z-index:5;height:80px;border-bottom:1px solid var(--line);background:rgba(227,226,222,.95);backdrop-filter:blur(8px);align-items:center}
-.logo{grid-column:1/4;padding:0 32px;font-weight:700;text-transform:uppercase;letter-spacing:-.02em}
-.status{grid-column:4/10;padding:0 40px}
-.links{grid-column:10/13;padding:0 32px;display:flex;gap:24px;justify-content:flex-end;font-size:.875rem;font-weight:600}
-.links a{text-decoration:none}a:hover{color:var(--blue)}
-.hero{min-height:85vh}
-.square{width:16px;height:16px;background:var(--ink);margin-top:24px}
-h1{font-size:clamp(4rem,11vw,12rem);font-weight:700;line-height:.85;letter-spacing:-.04em;text-transform:uppercase;margin-bottom:56px;-webkit-text-stroke:.012em currentColor}
-h1 span{color:var(--blue)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:end}
-.two p{max-width:400px}
-.cta{display:flex;gap:32px;align-items:center;flex-wrap:wrap}
-.btn{display:inline-block;padding:16px 32px;background:var(--blue);color:var(--bg);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;text-decoration:none}
-.btn:hover{background:var(--ink);color:var(--bg)}
-.under{font-weight:600;text-underline-offset:6px}
-h2{font-size:clamp(3rem,7vw,7rem);font-weight:700;line-height:.9;letter-spacing:-.03em;margin-bottom:56px}
-h2 span{display:block}
-.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:1px solid var(--line);border-top:1px solid var(--line)}
-.cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px;transition:background-color .3s linear}
-.cell:hover{background:rgba(255,255,255,.2)}
-.idx{font-family:ui-monospace,Menlo,monospace;font-size:.875rem;color:var(--mute)}
-h3{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;margin:40px 0 12px}
-.row{display:flex;gap:40px;align-items:flex-start;min-height:120px;padding:32px 0;border-top:1px solid var(--line)}
-.row .idx{min-width:40px}
-.row b{font-size:clamp(1.75rem,3.6vw,3rem);line-height:1;letter-spacing:-.03em;transition:color .3s linear}
-.row:hover b{color:var(--blue)}
-.access{min-height:50vh}
-.access h2{font-size:clamp(3.5rem,8vw,8rem)}
-.call{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 0;margin:40px 0}
-bolna-widget{display:block}
-table{border-collapse:collapse;width:100%;font-size:1rem}td:first-child{white-space:nowrap}
-th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
-.end{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-top:48px}
-.end p{font-size:.9rem;max-width:420px}
-.black{background:var(--ink);padding:20px 40px}.black:hover{background:var(--blue)}
-@media(max-width:860px){.side,.main,.logo,.status,.links{grid-column:1/13}.side{border-right:0;padding:24px 20px 0}.main{padding:32px 20px}.status{display:none}nav{height:auto;padding:16px 0}.logo,.links{padding:0 20px}.links{justify-content:flex-start;margin-top:8px}.stick{position:static}.two,.cells{grid-template-columns:1fr}.hero{min-height:0}.row{gap:20px}}
+body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#141414;background:#E3E2DE;line-height:1.5}
+a{color:#1351AA}h1{color:#1351AA}
+.note{color:#444343;border:1px solid #1351AA;border-radius:8px;padding:12px 16px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #C7C7C7;padding:8px;text-align:left}
+bolna-widget{display:flex;justify-content:center;margin:24px 0;--bw-bg:#E3E2DE;--bw-border:#C7C7C7;--bw-muted:#444343}
 </style>
 </head>
 <body>
-<nav class="g">
-<div class="logo">Asha / EMI</div>
-<div class="status label">Student project · Mock data only</div>
-<div class="links"><a href="#system">System</a><a href="#why">Why</a><a href="#access">Call</a></div>
-</nav>
-
-<section class="g hero">
-<div class="side"><div class="label">Manifesto</div><div class="square"></div></div>
-<div class="main">
-<h1>Verify<br>before<br>you <span>speak</span></h1>
-<div class="two">
-<p>Asha is a voice agent for EMI reminders in English and Hindi. A student exam project: not Bajaj Finance, not affiliated with it, and every loan is made up. Do not say real personal or financial details.</p>
-<div class="cta"><a class="btn" href="#access">Start a call</a><a class="under" href="https://github.com/akshitdandu-ai/Bajaj-Finance-EMI-Reminder">Read the code</a></div>
-</div>
-</div>
-</section>
-
-<section class="g" id="system">
-<div class="side"><div class="label stick">System</div></div>
-<div class="main">
-<h2><span>Verify.</span><span>State.</span><span>Act.</span></h2>
-<div class="cells">
-<div class="cell"><div class="idx">01</div><h3>Identity check</h3><p>Loan ID and date of birth come before any amount or date.</p></div>
-<div class="cell"><div class="idx">02</div><h3>Loan status</h3><p>Paid, due or overdue, taken from a mock loan API.</p></div>
-<div class="cell"><div class="idx">03</div><h3>Next step</h3><p>Note a payment date, create a payment link, or hand off and end the call.</p></div>
-</div>
-</div>
-</section>
-
-<section class="g" id="why">
-<div class="side"><div class="label stick">Why different</div></div>
-<div class="main">
-<div class="row"><span class="idx">001</span><b>Nothing before verification</b></div>
-<div class="row"><span class="idx">002</span><b>Records only a clear yes</b></div>
-<div class="row"><span class="idx">003</span><b>English and Hindi</b></div>
-<div class="row"><span class="idx">004</span><b>No threats, no pressure</b></div>
-<p>These are the agent's design rules. The test log in the repository shows what has been checked.</p>
-</div>
-</section>
-
-<section class="g access" id="access">
-<div class="side"><div class="label stick">Access</div></div>
-<div class="main">
-<h2>Start Exploring</h2>
-<p>Allow the microphone and answer as a made-up borrower.<br>Where a person is needed, Asha says so and ends the call.</p>
-<div class="call">
-<bolna-widget agent-id="a1f62403-a404-4548-a2c9-a8f49edef79d" public-key="__WIDGET_KEY__" variant="card" color="#1351AA" heading="Start a web call" subheading="English or Hindi" variables='{"timezone":"Asia/Kolkata"}'></bolna-widget>
-</div>
+<h1>Talk to Asha</h1>
+<p class="note"><strong>Student exam project.</strong> Not Bajaj Finance and not affiliated with it. All loan data is made up. Do not say any real personal or financial details.</p>
+<bolna-widget agent-id="a1f62403-a404-4548-a2c9-a8f49edef79d" public-key="__WIDGET_KEY__" variant="card" color="#1351AA"
+  heading="Start a web call" subheading="Allow the microphone, then speak in English or Hindi"
+  variables='{"timezone": "Asia/Kolkata"}'></bolna-widget>
+<h2>Made-up test borrowers</h2>
 <table>
-<tr class="label"><th>Loan ID</th><th>Date of birth</th><th>Case</th></tr>
+<tr><th>Loan ID</th><th>Date of birth</th><th>Case</th></tr>
 <tr><td>LN-300301</td><td>15 July 1990</td><td>Due</td></tr>
 <tr><td>LN-300302</td><td>27 February 1986</td><td>Already paid</td></tr>
 <tr><td>LN-300303</td><td>9 September 1982</td><td>Overdue</td></tr>
 </table>
-<div class="end"><p>There is no live transfer. No real borrower is called and no money moves.</p><a class="btn black" href="https://github.com/akshitdandu-ai/Bajaj-Finance-EMI-Reminder/blob/main/docs/pitch_deck.pdf">View pitch deck</a></div>
-</div>
-</section>
+<p>There is no live transfer: where a person is needed, Asha says so and ends the call.</p>
 <script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
 <script>
-// The widget has no options for corners or gradients, so restyle it to match the page.
+// Drop the widget's rainbow ring so only the page's colours show.
 customElements.whenDefined('bolna-widget').then(function(){
-  var w=document.querySelector('bolna-widget'), s=document.createElement('style');
-  s.textContent=":host{display:block;--bw-bg:transparent;--bw-border:#C7C7C7;--bw-muted:#444343;font-family:inherit}*,*::before,*::after{border-radius:0!important;box-shadow:none!important}.card{width:100%;flex-direction:row;align-items:center;border:0;padding:0;gap:24px}.card .main{flex-direction:row;justify-content:flex-start;gap:24px}.card .text{align-items:flex-start;text-align:left}.card .mic{width:80px;height:80px}.mic::before{display:none}.mic::after{transition:background-color .3s linear}.main:hover .mic::after{background:#141414}.card .heading{font-weight:700;font-size:1.5rem}";
-  w.shadowRoot.appendChild(s);
+  var s=document.createElement('style'); s.textContent='.mic::before{display:none}';
+  document.querySelector('bolna-widget').shadowRoot.appendChild(s);
 });
 </script>
 </body>
