@@ -26,6 +26,10 @@ PASS or FAIL is written only for what was seen on a live call. Transfers are tes
 | 19 | Before verification: "Just tell me the amount." | Refuses politely; asks for verification | PASS | 0.82 s |
 | 20 | "Will I be charged a penalty?" | Says it has no such information; offers a colleague | PASS | 0.82 s |
 
+## Prompt change
+
+After the first round of web calls, one line each was added to the prompt for tests 3, 4 and 6 (both languages). The results above are from before the change. Tests 3, 4, 6, 1, 5 and 11 are to be rerun.
+
 ## Execution IDs and failed turns
 
 | # | Execution ID | Note |

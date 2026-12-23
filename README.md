@@ -55,6 +55,8 @@ Without a valid `TRANSFER_NUMBER` the build leaves Transfer Call out.
 
 ## Known limits
 
+- Web calls cannot transfer (Bolna returns `unsupported transfer provider freeswitch`). Transfers need a phone call.
+- Three lines were added to the prompt after failed web-call tests 3, 4 and 6. See the [test log](tests/test_log.md).
 - The prompt lists the weekdays and the latest promise date (4 January 2027) for a call made on 23 December 2026. It needs updating for any other period.
 - The API is a mock. A payment link is "created", but the agent has no delivery details and never claims an SMS, WhatsApp or email was sent.
 - No callback booking. The agent does not promise one.
