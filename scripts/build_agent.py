@@ -8,5 +8,3 @@ if agent_id:
     print(call("PUT", f"/v2/agent/{agent_id}", cfg.payload()))
 else:
     print(call("POST", "/v2/agent", cfg.payload()))
-if not cfg.transfer_number():
-    print("TRANSFER_NUMBER missing or invalid: Transfer Call was left out")

@@ -20,7 +20,7 @@ def check(label, got, expected):
     count += 1
     if got != expected:
         failures.append(label)
-        secret = any(s in label for s in ("api_token", "transfer"))
+        secret = "api_token" in label
         print("FAIL", label, "" if secret else f"\n  got:      {got!r:.300}\n  expected: {expected!r:.300}")
     else:
         print("ok  ", label)
@@ -65,8 +65,6 @@ for w in wtc["api_tools"]["tools"]:
         check(f"{name} {k}", got.get(k), w[k])
     for k in ("method", "url", "api_token"):
         check(f"{name} {k}", gp.get(k), wp[k])
-    check(f"{name} transfer number" if name == "transfer_call" else f"{name} param", loads(gp.get("param")), loads(wp["param"]))
-if not cfg.transfer_number():
-    print("NOTE transfer_call is missing: no valid TRANSFER_NUMBER")
+    check(f"{name} param", loads(gp.get("param")), loads(wp["param"]))
 print(f"\nagent_id: {agent_id}\n{count - len(failures)}/{count} checks passed")
 sys.exit(1 if failures else 0)

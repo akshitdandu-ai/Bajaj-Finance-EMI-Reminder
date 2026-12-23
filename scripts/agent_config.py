@@ -1,5 +1,5 @@
 """Builds the Bolna agent payload from prompt/ and tools/. Secrets come from .env or the environment."""
-import json, os, pathlib, re
+import json, os, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 AGENT_NAME = "Bajaj Finance EMI Reminder"
@@ -15,13 +15,6 @@ HANGUP_PROMPT = (
     "a tool is running, a transfer is in progress, the borrower is waiting for a confirmation, or the borrower has "
     "just asked something new."
 )
-TRANSFER_DESCRIPTION = (
-    "Use this at once when the person asks for a human, disputes the loan, amount or status, says they never took "
-    "the loan, says they already paid but the status is due or overdue, mentions job loss, illness or hardship, "
-    "cannot pay by 4 January 2027, fails verification twice, or gives a loan ID that is not found twice. Also use "
-    "it when a tool fails and the person agrees to speak to a colleague."
-)
-TRANSFER_MESSAGE = {"en": "Please stay on the line.", "hi": "कृपया लाइन पर बने रहिए।"}
 CUSTOM_TOOLS = ["verify_loan", "record_promise_to_pay", "send_payment_link"]
 
 
@@ -33,17 +26,12 @@ def env():
             if "=" in line and not line.startswith("#"):
                 k, v = line.split("=", 1)
                 values[k.strip()] = v.strip()
-    values.update({k: os.environ[k] for k in ("BOLNA_API_KEY", "TRANSFER_NUMBER", "MESA_API_KEY") if os.environ.get(k)})
+    values.update({k: os.environ[k] for k in ("BOLNA_API_KEY", "MESA_API_KEY") if os.environ.get(k)})
     return values
 
 
 def prompt():
     return (ROOT / "prompt" / "system_prompt.txt").read_text(encoding="utf-8").rstrip("\n")
-
-
-def transfer_number():
-    number = env().get("TRANSFER_NUMBER", "").replace(" ", "")
-    return number if re.fullmatch(r"\+91\d{10}", number) else None
 
 
 def api_tools():
@@ -61,25 +49,6 @@ def api_tools():
             "api_token": "Bearer " + class_key,
             "headers": value["headers"],
             "param": json.dumps(value["param"]),
-        }
-    number = transfer_number()
-    if number:
-        tools.append({
-            "name": "transfer_call",
-            "key": "transfer_call",
-            "description": TRANSFER_DESCRIPTION,
-            "pre_call_message": TRANSFER_MESSAGE,
-            "parameters": {
-                "type": "object",
-                "properties": {"call_sid": {"type": "string", "description": "unique call id"}},
-                "required": ["call_sid"],
-            },
-        })
-        params["transfer_call"] = {
-            "method": "POST",
-            "url": None,
-            "api_token": None,
-            "param": json.dumps({"call_transfer_number": number, "call_sid": "%(call_sid)s"}),
         }
     return {"tools": tools, "tools_params": params}
 

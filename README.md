@@ -4,7 +4,7 @@ Outbound voice agent for a Mesa School exam. Mock API and mock data only. No rea
 
 ## What it does
 
-"Asha", a virtual assistant, calls a borrower in English or Hindi, verifies them with loan ID and date of birth, says what is due, then records a promise to pay, creates a payment link, or transfers to a human.
+"Asha", a virtual assistant, calls a borrower in English or Hindi, verifies them with loan ID and date of birth, says what is due, then records a promise to pay, creates a payment link, or hands off to a colleague by saying so and ending the call. There is no live transfer.
 
 ## How it fits together
 
@@ -20,15 +20,14 @@ flowchart LR
     V --> API[(Mesa mock API)]
     R --> API
     L --> API
-    LLM --> T[transfer_call]
-    T --> H[Human colleague]
+    LLM --> H[Says a colleague will help, then ends the call]
 ```
 
 ## Setup
 
 Agent ID: `a1f62403-a404-4548-a2c9-a8f49edef79d`
 
-1. Copy `.env.example` to `.env` and fill in `BOLNA_API_KEY` and `TRANSFER_NUMBER` (+91 and 10 digits). Add a line `MESA_API_KEY=` with the class key. `.env` is git-ignored.
+1. Copy `.env.example` to `.env` and fill in `BOLNA_API_KEY`. Add a line `MESA_API_KEY=` with the class key. `.env` is git-ignored.
 2. Create the agent, or update it if it already exists:
 
 ```bash
@@ -41,9 +40,7 @@ python3 scripts/build_agent.py
 python3 scripts/verify_agent.py
 ```
 
-4. Test with a web call. In Bolna, open the agent and set the timezone to Asia/Kolkata in the Variables panel first. Transfers need a phone call.
-
-Without a valid `TRANSFER_NUMBER` the build leaves Transfer Call out.
+4. Test with a web call. In Bolna, open the agent and set the timezone to Asia/Kolkata in the Variables panel first.
 
 | Setting | Value |
 |---|---|
@@ -55,7 +52,7 @@ Without a valid `TRANSFER_NUMBER` the build leaves Transfer Call out.
 
 ## Known limits
 
-- Web calls cannot transfer (Bolna returns `unsupported transfer provider freeswitch`). Transfers need a phone call.
+- No live transfer: the agent says a colleague will help and ends the call. Nobody is actually connected or notified. This is a change from the original brief.
 - Three lines were added to the prompt after failed web-call tests 3, 4 and 6. See the [test log](tests/test_log.md).
 - The prompt lists the weekdays and the latest promise date (4 January 2027) for a call made on 23 December 2026. It needs updating for any other period.
 - The API is a mock. A payment link is "created", but the agent has no delivery details and never claims an SMS, WhatsApp or email was sent.
