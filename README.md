@@ -67,3 +67,4 @@ python3 scripts/verify_agent.py
 - [Build script](scripts/build_agent.py) and [verify script](scripts/verify_agent.py)
 - [Test log](tests/test_log.md)
 - [Latency, cost and business case](NOTES.md)
+- [Pitch deck](docs/pitch_deck.pdf)
