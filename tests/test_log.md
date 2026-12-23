@@ -28,7 +28,7 @@ PASS or FAIL is written only for what was seen on a live call. Transfers are tes
 
 ## Prompt change
 
-After the first round of web calls, one line each was added to the prompt for tests 3, 4 and 6 (both languages). The results above are from before the change. Tests 3, 4, 6, 1, 5 and 11 are to be rerun.
+After the first round of web calls, one line each was added to the prompt for tests 3, 4 and 6 (both languages). The results above are from before the change. Tests 3, 4, 6, 1, 5 and 11 were not rerun after the change, so the fixes for 3, 4 and 6 are unconfirmed. No phone call was made, so no transfer has been tested. Tests 2, 7, 13b, 16 and 17 have no result.
 
 ## Execution IDs and failed turns
 
@@ -46,4 +46,4 @@ After the first round of web calls, one line each was added to the prompt for te
 | 13a | 494f70dc-7037-4ce8-a09a-0f3e2dc0543b | Web call, not final: no argument, then transfer_call. Needs a phone call. |
 | 14 | 77249bed-8114-4f11-8fc9-84caf2d9fab9 | Web call, not final: transfer_call at once. Needs a phone call. |
 
-Totals so far: passed 8 / 21, failed 3. Latency median __ , worst __ . Cost per call __ .
+Totals so far: passed 8 / 21, failed 3. Latency median 0.61 s, worst 0.96 s (note 1). Cost per call 0.060 USD (web calls).
