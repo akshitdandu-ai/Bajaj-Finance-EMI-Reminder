@@ -12,8 +12,9 @@ HANGUP_PROMPT = (
     "The call is complete only if the assistant has already said its final goodbye, and one of these is true: "
     "the borrower replied with a closing such as \"bye\", \"thank you\", \"okay\", \"धन्यवाद\" or \"ठीक है\", or "
     "the borrower has nothing more to ask. The call is NOT complete if the assistant's last message was a question, "
-    "a tool is running, a transfer is in progress, the borrower is waiting for a confirmation, or the borrower has "
-    "just asked something new."
+    "a tool is running, the borrower is waiting for a confirmation, or the borrower has "
+    "just asked something new. The call is ALSO complete, at once, if the assistant's last message said, as a "
+    "statement and not a question, that it is connecting the borrower to a colleague: no goodbye or reply is needed."
 )
 CUSTOM_TOOLS = ["verify_loan", "record_promise_to_pay", "send_payment_link"]
 

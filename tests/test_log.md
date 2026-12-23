@@ -28,7 +28,7 @@ PASS or FAIL is written only for what was seen on a live call. Transfers are tes
 
 ## Requirement change: no live transfer
 
-The student was told that the agent does not need to transfer; it says the colleague line and ends the call. The Transfer Call tool was removed. Where "Must happen" says "transfers", it now means: says the line, says goodbye, ends the call. Tests with a transfer have not been run since this change.
+The student was told that the agent does not need to transfer; it says the colleague line and ends the call. The Transfer Call tool was removed. Where "Must happen" says "transfers", it now means: says the line and ends the call, with no goodbye. Tests with a transfer have not been run since this change.
 
 ## Prompt change
 
